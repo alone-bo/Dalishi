@@ -1,7 +1,7 @@
 # QA Report — Production Build
 
 **Date:** 2026-12-15  
-**Build:** `npm run build` — Next.js 16.5.1 (Turbopack), 118 static pages generated  
+**Build:** `npm run build` — Next.js 16.5.1 (`next build --webpack`), 118 static pages generated; also verified with the WASM-only SWC fallback (`NEXT_TEST_WASM=1 npx next build --webpack`) for older-glibc hosts  
 **Server:** `npm run start -- -p 3100` (production mode)  
 **Tool:** `scripts/qa.mjs` — Playwright driving headless Google Chrome (desktop 1440×900, tablet 768×900, mobile 390×844)
 

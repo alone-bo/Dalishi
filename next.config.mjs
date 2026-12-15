@@ -1,6 +1,5 @@
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   images: {
     // Assets are pre-sized and compressed by scripts/build_assets.py and served locally.
     unoptimized: true,

@@ -14,3 +14,12 @@ Thumbs.db
 
 # Client source PDF (90 MB, kept locally; not needed to build or run the site)
 宝田公司简介2026.pdf
+
+# Temporary config files Next.js may generate in the project root when config
+# transpilation fails on a host (e.g. 6b20bcf35538c.next.config.ts)
+*.next.config.ts
+*.next.config.mts
+*.next.config.cts
+*.next.config.mjs
+*.next.config.cjs
+*.next.config.js

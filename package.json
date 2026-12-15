@@ -5,11 +5,14 @@
   "description": "BaoTian — International B2B natural stone supplier and manufacturer website (granite, marble, luxury stone).",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "qa": "node scripts/qa.mjs",
-    "assets": "python scripts/catalog.py && python scripts/build_assets.py && python scripts/process_logo.py"
+    "assets": "python scripts/catalog.py && python scripts/build_assets.py && python scripts/process_logo.py",
+    "prebuild": "node scripts/clean-next-temp.mjs",
+    "dev:webpack": "next dev --webpack",
+    "postinstall": "node scripts/setup-wasm-fallback.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.2.5",
@@ -28,5 +31,8 @@
     "postcss": "^8.5.3",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.8.3"
+  },
+  "optionalDependencies": {
+    "@next/swc-wasm-nodejs": "16.5.1"
   }
 }
