@@ -52,7 +52,7 @@ Copy `.env.example` to `.env.local` and adjust:
 
 | Variable | Purpose | Default |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Public origin used for canonical URLs, Open Graph, JSON-LD, sitemap and robots | `https://www.baotianstone.com` (placeholder — replace with the live domain before launch) |
+| `NEXT_PUBLIC_SITE_URL` | Public origin used for canonical URLs, Open Graph, JSON-LD, sitemap and robots. Must be a valid `http(s)` domain or URL (a bare domain is upgraded to `https://`). Invalid/placeholder values such as `123456` are ignored with a build warning and the fallback is used, so a misconfigured hosting panel variable never breaks the build. | `https://www.baotianstone.com` (placeholder — replace with the live domain before launch) |
 | `INQUIRY_WEBHOOK_URL` | Optional. If set, each validated inquiry is POSTed as JSON (for CRM, Zapier, Make, n8n, email relay, etc.) | unset |
 | `NEXT_PUBLIC_CONTACT_EMAIL` / `NEXT_PUBLIC_WHATSAPP_NUMBER` | Reserved in `.env.example` for reference only — contact details are currently configured in `src/data/company.ts` (see below) | unset |
 
@@ -186,6 +186,7 @@ Next.js 16's default Turbopack build and the native `@next/swc-linux-x64-gnu` bi
 1. **Config is plain JS (`next.config.mjs`)** — no TypeScript config transpilation is needed at build time.
 2. **Build uses webpack (`next build --webpack`)** — Turbopack has no WebAssembly build, but SWC (used by webpack) does. Next.js automatically falls back to the WASM SWC bindings when the native binary cannot load.
 3. **WASM fallback is installed and pre-staged** — `@next/swc-wasm-nodejs@16.5.1` is declared in `optionalDependencies`, and the `postinstall` hook copies it to `node_modules/next/wasm/@next/swc-wasm-nodejs`, which is where Next.js looks for WASM bindings. No registry download is needed during `next build`.
+4. **Invalid `NEXT_PUBLIC_SITE_URL` values never crash the build** — `src/lib/seo.ts` validates the value and falls back to `https://www.baotianstone.com` with a `[seo] Ignoring invalid NEXT_PUBLIC_SITE_URL=...` warning. If you see that warning in a hosting build log, replace the variable in the hosting panel with the real site URL (e.g. `https://your-domain.com`) or delete it.
 
 > Do **not** delete `*.next.config.mjs` / `<hash>.next.config.*` files during the build: hosting panels such as Hostinger generate a hashed config module next to a small `next.config.mjs` wrapper during staging. Leave those files alone.
 
