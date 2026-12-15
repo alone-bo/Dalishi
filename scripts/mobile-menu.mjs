@@ -1,0 +1,14 @@
+import { chromium } from "playwright-core";
+const browser = await chromium.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true });
+const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+await page.goto("http://localhost:3100/", { waitUntil: "networkidle" });
+await page.click('button[aria-label="Open navigation menu"]');
+await page.waitForTimeout(700);
+await page.screenshot({ path: "_analysis/shots/m-menu.png" });
+const expanded = await page.getAttribute('button[aria-label="Toggle product categories"]', "aria-expanded");
+if (expanded !== "true") await page.click('button[aria-label="Toggle product categories"]');
+await page.waitForTimeout(600);
+await page.screenshot({ path: "_analysis/shots/m-menu-products.png" });
+const overflow = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
+console.log("menu expanded:", expanded, "overflow:", overflow);
+await browser.close();

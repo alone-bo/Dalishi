@@ -1,0 +1,314 @@
+{
+  "generated": "2026-12-15",
+  "source_document": "宝田公司简介2026.pdf",
+  "brand": {
+    "original": {
+      "file": "public/assets/brand/baotian-logo-original.png",
+      "source": "PDF page 1 embedded image xref 110",
+      "size": [
+        345,
+        148
+      ],
+      "license": "Client-supplied brand asset",
+      "altered": false
+    },
+    "derivatives": [
+      {
+        "file": "public/assets/brand/baotian-logo-transparent.png",
+        "size": [
+          684,
+          294
+        ],
+        "processing": "background matted out, 2x upscale; artwork unchanged"
+      },
+      {
+        "file": "public/assets/brand/baotian-logo-light.png",
+        "size": [
+          684,
+          294
+        ],
+        "processing": "wordmark recoloured to #F6F5F1 for dark backgrounds; emblem unchanged"
+      },
+      {
+        "file": "public/assets/brand/baotian-mark.png",
+        "size": [
+          164,
+          276
+        ],
+        "processing": "emblem-only crop"
+      },
+      {
+        "file": "public/assets/brand/icon.png",
+        "size": [
+          64,
+          64
+        ]
+      },
+      {
+        "file": "public/assets/brand/apple-icon.png",
+        "size": [
+          180,
+          180
+        ]
+      },
+      {
+        "file": "public/assets/brand/favicon-32.png",
+        "size": [
+          32,
+          32
+        ]
+      }
+    ]
+  },
+  "company_profile_imagery": [
+    {
+      "folder": "public/assets/images/products",
+      "count": 103,
+      "source": "PDF pages 2–4 (embedded spread p2_x10, 4762x2154)",
+      "processing": "swatch crops composed onto 800x600 specimen cards; upscale + unsharp mask",
+      "license": "Client-supplied company profile — used with client authorization"
+    },
+    {
+      "folder": "public/assets/images/categories",
+      "count": 4,
+      "source": "Material boards composed in-house from PDF swatches and workshop photos",
+      "license": "Derived from client materials"
+    },
+    {
+      "folder": "public/assets/images/factory",
+      "count": 3,
+      "source": "PDF page 6 company introduction photos (embedded spread p5_x53)",
+      "processing": "cropped, upscaled to 1400 px wide",
+      "license": "Client-supplied company profile"
+    },
+    {
+      "folder": "public/assets/images/projects",
+      "count": 27,
+      "source": "PDF pages 5–6 selected cases (部分案例展示)",
+      "processing": "tile crops, upscaled to 1200 px wide; presented as reference applications, not named contracts",
+      "license": "Client-supplied company profile"
+    },
+    {
+      "folder": "public/assets/images/textures",
+      "count": 1,
+      "source": "PDF page 1 cover background (text-free region)",
+      "file": "cover-stone-pattern.jpg",
+      "license": "Client-supplied company profile"
+    }
+  ],
+  "stock_photography": {
+    "platform": "Unsplash",
+    "platform_url": "https://unsplash.com",
+    "license": "Unsplash License",
+    "license_url": "https://unsplash.com/license",
+    "attribution_required": false,
+    "author_resolution_note": "Photographer names could not be resolved automatically because Unsplash photo pages were unreachable from the build network. No author names were guessed. Source IDs and CDN URLs are recorded for later credit lookup.",
+    "images": [
+      {
+        "file": "public/assets/images/stock/hero-architecture.jpg",
+        "unsplash_cdn_id": "photo-1487958449943-2429e8be8625",
+        "source_url": "https://images.unsplash.com/photo-1487958449943-2429e8be8625",
+        "download_url": "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=2600&q=80&fm=jpg&fit=max",
+        "author": "Unresolved (see author_resolution_note)",
+        "license": "Unsplash License",
+        "dimensions": [
+          2600,
+          1733
+        ],
+        "used_on": "Homepage hero background; Credits page hero",
+        "in_use": true
+      },
+      {
+        "file": "public/assets/images/stock/interior-living-stone.jpg",
+        "unsplash_cdn_id": "photo-1600607687939-ce8a6c25118c",
+        "source_url": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
+        "download_url": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800&q=80&fm=jpg&fit=max",
+        "author": "Unresolved (see author_resolution_note)",
+        "license": "Unsplash License",
+        "dimensions": [
+          1800,
+          1224
+        ],
+        "used_on": "About page hero background",
+        "in_use": true
+      },
+      {
+        "file": "public/assets/images/stock/marble-texture-white.jpg",
+        "unsplash_cdn_id": "photo-1586075010923-2dd4570fb338",
+        "source_url": "https://images.unsplash.com/photo-1586075010923-2dd4570fb338",
+        "download_url": "https://images.unsplash.com/photo-1586075010923-2dd4570fb338?w=2200&q=80&fm=jpg&fit=max",
+        "author": "Unresolved (see author_resolution_note)",
+        "license": "Unsplash License",
+        "dimensions": [
+          2200,
+          3300
+        ],
+        "used_on": "Products page hero; 404 background",
+        "in_use": true
+      },
+      {
+        "file": "public/assets/images/stock/hotel-resort-exterior.jpg",
+        "unsplash_cdn_id": "photo-1542314831-068cd1dbfeeb",
+        "source_url": "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb",
+        "download_url": "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1800&q=80&fm=jpg&fit=max",
+        "author": "Unresolved (see author_resolution_note)",
+        "license": "Unsplash License",
+        "dimensions": [
+          1800,
+          1200
+        ],
+        "used_on": "Projects page hero; Home applications card (Hotels & Hospitality)",
+        "in_use": true
+      },
+      {
+        "file": "public/assets/images/stock/villa-modern-dusk.jpg",
+        "unsplash_cdn_id": "photo-1600585154340-be6161a56a0c",
+        "source_url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c",
+        "download_url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1800&q=80&fm=jpg&fit=max",
+        "author": "Unresolved (see author_resolution_note)",
+        "license": "Unsplash License",
+        "dimensions": [
+          1800,
+          1200
+        ],
+        "used_on": "Home applications card (Residential Buildings)",
+        "in_use": true
+      },
+      {
+        "file": "public/assets/images/stock/bathroom-marble-grey.jpg",
+        "unsplash_cdn_id": "photo-1604709177225-055f99402ea3",
+        "source_url": "https://images.unsplash.com/photo-1604709177225-055f99402ea3",
+        "download_url": "https://images.unsplash.com/photo-1604709177225-055f99402ea3?w=1800&q=80&fm=jpg&fit=max",
+        "author": "Unresolved (see author_resolution_note)",
+        "license": "Unsplash License",
+        "dimensions": [
+          1800,
+          1200
+        ],
+        "used_on": "News page hero background",
+        "in_use": true
+      },
+      {
+        "file": "public/assets/images/stock/kitchen-stone-island.jpg",
+        "unsplash_cdn_id": "photo-1600607687920-4e2a09cf159d",
+        "source_url": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d",
+        "download_url": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1800&q=80&fm=jpg&fit=max",
+        "author": "Unresolved (see author_resolution_note)",
+        "license": "Unsplash License",
+        "dimensions": [
+          1800,
+          1200
+        ],
+        "used_on": "Contact page hero background",
+        "in_use": true
+      },
+      {
+        "file": "public/assets/images/stock/hotel-exterior-pool.jpg",
+        "unsplash_cdn_id": "photo-1564501049412-61c2a3083791",
+        "source_url": "https://images.unsplash.com/photo-1564501049412-61c2a3083791",
+        "download_url": "https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=1800&q=80&fm=jpg&fit=max",
+        "author": "Unresolved (see author_resolution_note)",
+        "license": "Unsplash License",
+        "dimensions": [
+          1800,
+          1013
+        ],
+        "used_on": "Downloaded — not currently used",
+        "in_use": false
+      },
+      {
+        "file": "public/assets/images/stock/villa-dark-dusk.jpg",
+        "unsplash_cdn_id": "photo-1600585153490-76fb20a32601",
+        "source_url": "https://images.unsplash.com/photo-1600585153490-76fb20a32601",
+        "download_url": "https://images.unsplash.com/photo-1600585153490-76fb20a32601?w=1800&q=80&fm=jpg&fit=max",
+        "author": "Unresolved (see author_resolution_note)",
+        "license": "Unsplash License",
+        "dimensions": [
+          1800,
+          1200
+        ],
+        "used_on": "Downloaded — not currently used",
+        "in_use": false
+      },
+      {
+        "file": "public/assets/images/stock/bathroom-marble-white.jpg",
+        "unsplash_cdn_id": "photo-1600566752355-35792bedcfea",
+        "source_url": "https://images.unsplash.com/photo-1600566752355-35792bedcfea",
+        "download_url": "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=1800&q=80&fm=jpg&fit=max",
+        "author": "Unresolved (see author_resolution_note)",
+        "license": "Unsplash License",
+        "dimensions": [
+          1800,
+          2700
+        ],
+        "used_on": "Downloaded — not currently used",
+        "in_use": false
+      },
+      {
+        "file": "public/assets/images/stock/hotel-suite.jpg",
+        "unsplash_cdn_id": "photo-1578683010236-d716f9a3f461",
+        "source_url": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
+        "download_url": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=1800&q=80&fm=jpg&fit=max",
+        "author": "Unresolved (see author_resolution_note)",
+        "license": "Unsplash License",
+        "dimensions": [
+          1800,
+          1200
+        ],
+        "used_on": "Downloaded — not currently used",
+        "in_use": false
+      },
+      {
+        "file": "public/assets/images/stock/warehouse-factory.jpg",
+        "unsplash_cdn_id": "photo-1587293852726-70cdb56c2866",
+        "source_url": "https://images.unsplash.com/photo-1587293852726-70cdb56c2866",
+        "download_url": "https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=1800&q=80&fm=jpg&fit=max",
+        "author": "Unresolved (see author_resolution_note)",
+        "license": "Unsplash License",
+        "dimensions": [
+          1800,
+          1198
+        ],
+        "used_on": "Downloaded — not currently used (stock factory image; never shown as BaoTian facility)",
+        "in_use": false
+      },
+      {
+        "file": "public/assets/images/stock/resort-pool-mountain.jpg",
+        "unsplash_cdn_id": "photo-1445019980597-93fa8acb246c",
+        "source_url": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c",
+        "download_url": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=1800&q=80&fm=jpg&fit=max",
+        "author": "Unresolved (see author_resolution_note)",
+        "license": "Unsplash License",
+        "dimensions": [
+          1800,
+          1196
+        ],
+        "used_on": "Downloaded — not currently used",
+        "in_use": false
+      }
+    ]
+  },
+  "fonts_and_icons": [
+    {
+      "name": "Cormorant Garamond",
+      "package": "@fontsource/cormorant-garamond",
+      "license": "SIL Open Font License 1.1"
+    },
+    {
+      "name": "Manrope Variable",
+      "package": "@fontsource-variable/manrope",
+      "license": "SIL Open Font License 1.1"
+    },
+    {
+      "name": "Lucide Icons",
+      "package": "lucide-react",
+      "license": "ISC License"
+    }
+  ],
+  "rules": [
+    "Stock photography is never presented as BaoTian's factory, equipment, inventory or completed projects.",
+    "Application cards using stock photography are visibly labelled 'Atmosphere image · stock'.",
+    "No AI-generated imagery is used.",
+    "All assets are served locally from public/assets/."
+  ]
+}

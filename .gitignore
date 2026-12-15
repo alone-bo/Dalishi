@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+build/
+.env*.local
+.env
+npm-debug.log*
+*.tsbuildinfo
+next-env.d.ts
+data/inquiries/
+_analysis/
+.DS_Store
+Thumbs.db
+
+# Client source PDF (90 MB, kept locally; not needed to build or run the site)
+宝田公司简介2026.pdf
