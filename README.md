@@ -36,7 +36,7 @@ npm run typecheck    # TypeScript check
 npm run qa           # end-to-end QA (server must be running; BASE_URL defaults to http://localhost:3100)
 ```
 
-> **Note on `next.config.mjs` and the build command:** the config is plain ESM JavaScript (not TypeScript) so Next.js never has to transpile it at build time. The `build` script runs `next build --webpack` and `prebuild` removes any stale `<hash>.next.config.*` temp files. This keeps builds working on Linux servers whose glibc is older than 2.29 — see [Deploying on Linux hosts with glibc < 2.29](#deploying-on-linux-hosts-with-glibc--229). `dev` still uses Turbopack locally; use `npm run dev:webpack` if you need the webpack dev server (e.g. on an older-glibc host).
+> **Note on `next.config.mjs` and the build command:** the config is plain ESM JavaScript (not TypeScript) so Next.js never has to transpile it at build time. The `build` script runs `next build --webpack` and uses the WebAssembly SWC fallback when the native binary cannot load. This keeps builds working on Linux servers whose glibc is older than 2.29 — see [Deploying on Linux hosts with glibc < 2.29](#deploying-on-linux-hosts-with-glibc--229). `dev` still uses Turbopack locally; use `npm run dev:webpack` if you need the webpack dev server (e.g. on an older-glibc host).
 
 To run the QA suite against a local production server:
 
@@ -64,9 +64,8 @@ Inquiries are appended to `data/inquiries/inquiries.jsonl` (git-ignored) and log
 
 | Script | What it does |
 | --- | --- |
-| `npm run dev` / `build` / `start` | Standard Next.js lifecycle (`build` = `next build --webpack`; `prebuild` and `postinstall` hooks run automatically) |
+| `npm run dev` / `build` / `start` | Standard Next.js lifecycle (`build` = `next build --webpack`; `postinstall` runs automatically on install) |
 | `npm run dev:webpack` | Development server using webpack instead of Turbopack (for hosts whose native SWC binary cannot load) |
-| `node scripts/clean-next-temp.mjs` | `prebuild` hook: deletes stale `<hash>.next.config.*` temp files left in the project root by failed config transpilation |
 | `node scripts/setup-wasm-fallback.mjs` | `postinstall` hook: stages the optional `@next/swc-wasm-nodejs` package under `node_modules/next/wasm/` so `next build --webpack` can use the WebAssembly SWC fallback on older-glibc hosts, even without registry access at build time |
 | `npm run assets` | Re-runs the full asset pipeline: `catalog.py` → `products.json`, `build_assets.py` (swatches, specimens, case/factory photos, category boards) and `process_logo.py` (brand logo variants) |
 | `python scripts/catalog.py` | Regenerates `src/data/products.json` from the catalogue definition and templates |
@@ -182,21 +181,21 @@ See [docs/missing-information.md](docs/missing-information.md) for everything aw
 
 ## Deploying on Linux hosts with glibc < 2.29
 
-Next.js 16's default Turbopack build and the native `@next/swc-linux-x64-gnu` binary require **glibc ≥ 2.29**. On older hosts (e.g. CentOS 7, some shared hosting/containers) the native binary fails to load and the build can abort with `ERR_MODULE_NOT_FOUND` for a temporary `<hash>.next.config.*` file. This project is pre-configured to build on such hosts:
+Next.js 16's default Turbopack build and the native `@next/swc-linux-x64-gnu` binary require **glibc ≥ 2.29**. On older hosts (e.g. CentOS 7, some shared hosting/containers) the native binary fails to load, which breaks the default Turbopack build. This project is pre-configured to build on such hosts:
 
-1. **Config is plain JS (`next.config.mjs`)** — no TypeScript config transpilation is needed at build time, so no temporary `<hash>.next.config.ts` is generated.
+1. **Config is plain JS (`next.config.mjs`)** — no TypeScript config transpilation is needed at build time.
 2. **Build uses webpack (`next build --webpack`)** — Turbopack has no WebAssembly build, but SWC (used by webpack) does. Next.js automatically falls back to the WASM SWC bindings when the native binary cannot load.
 3. **WASM fallback is installed and pre-staged** — `@next/swc-wasm-nodejs@16.5.1` is declared in `optionalDependencies`, and the `postinstall` hook copies it to `node_modules/next/wasm/@next/swc-wasm-nodejs`, which is where Next.js looks for WASM bindings. No registry download is needed during `next build`.
-4. **Stale temp configs are cleaned** — `prebuild` removes any leftover `<hash>.next.config.*` files, and `.gitignore` excludes them.
+
+> Do **not** delete `*.next.config.mjs` / `<hash>.next.config.*` files during the build: hosting panels such as Hostinger generate a hashed config module next to a small `next.config.mjs` wrapper during staging. Leave those files alone.
 
 **Deploy steps on the server:**
 
 ```bash
 git pull
 rm -rf node_modules .next                 # clean old install/build
-rm -f *.next.config.*                     # optional: prebuild does this too
 npm install                               # runs postinstall → stages WASM SWC fallback
-npm run build                             # runs prebuild → next build --webpack
+npm run build                             # next build --webpack
 npm run start                             # or: pm2 start npm --name baotian -- start
 ```
 

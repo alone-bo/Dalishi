@@ -10,7 +10,6 @@
     "typecheck": "tsc --noEmit",
     "qa": "node scripts/qa.mjs",
     "assets": "python scripts/catalog.py && python scripts/build_assets.py && python scripts/process_logo.py",
-    "prebuild": "node scripts/clean-next-temp.mjs",
     "dev:webpack": "next dev --webpack",
     "postinstall": "node scripts/setup-wasm-fallback.mjs"
   },
